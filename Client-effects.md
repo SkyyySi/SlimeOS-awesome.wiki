@@ -90,31 +90,31 @@ screen.connect_signal("request::desktop_decoration", function(s)
 
         local panel_shape
 
-		function s:update_bar_shape()
-    		for _, c in pairs(self.clients) do
-    			local screen_tags = self.selected_tags
-                local client_tags = c:tags()
+        function s:update_bar_shape()
+            for _, c in pairs(self.clients) do
+                local screen_tags = self.selected_tags
+                local client_tags = c:tags()
 
-    			for _, st in ipairs(screen_tags) do
-    				for _, ct in ipairs(client_tags) do
-    					if st == ct and c.maximized and c:isvisible() then
-    						self.my_panel.shape = gears.shape.rectangle
-    						self.my_panel.widget.shape = gears.shape.rectangle
-    						return
-    					end
-    				end
-    			end
-    		end
+                for _, st in ipairs(screen_tags) do
+                    for _, ct in ipairs(client_tags) do
+                        if st == ct and c.maximized and c:isvisible() then
+                            self.my_panel.shape = gears.shape.rectangle
+                            self.my_panel.widget.shape = gears.shape.rectangle
+                            return
+                        end
+                    end
+                end
+            end
 
-    		self.my_panel.shape = panel_shape
-    		self.my_panel.widget.shape = panel_shape
-    	end
+            self.my_panel.shape = panel_shape
+            self.my_panel.widget.shape = panel_shape
+        end
 
-	client.connect_signal("property::minimized", function(c) s:update_bar_shape() end)
-	client.connect_signal("property::maximized", function(c) s:update_bar_shape() end)
-	for _, t in pairs(s.tags) do
-		t:connect_signal("property::selected", function(c) s:update_bar_shape() end)
-	end
+    client.connect_signal("property::minimized", function(c) s:update_bar_shape() end)
+    client.connect_signal("property::maximized", function(c) s:update_bar_shape() end)
+    for _, t in pairs(s.tags) do
+        t:connect_signal("property::selected", function(c) s:update_bar_shape() end)
+    end
 end
 
 client.connect_signal("manage", function(c)
